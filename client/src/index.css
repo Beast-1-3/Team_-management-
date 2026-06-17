@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@300;400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Atlas Design System Colors */
+:root {
+  --atlas-bg: #EEF1F4;
+  --atlas-white: #FFFFFF;
+  --atlas-text-primary: #1B2430;
+  --atlas-text-secondary: #5B6573;
+  --atlas-border: #DCE1E6;
+  --atlas-jade: #2F6F66;
+  --atlas-jade-light: #E4EFEC;
+  --atlas-amber: #C2542C;
+  --atlas-amber-light: #F7E4DB;
+  --atlas-secondary-amber: #D98E3B;
+  --atlas-gray-light: #F5F6F7;
+  --atlas-shadow: 0 1px 2px rgba(27, 36, 48, 0.05), 0 2px 4px rgba(27, 36, 48, 0.08);
+  --atlas-shadow-md: 0 4px 12px rgba(27, 36, 48, 0.1);
+}
+
+@layer base {
+  * {
+    @apply border-[#DCE1E6];
+  }
+
+  html, body {
+    @apply bg-[#EEF1F4] text-[#1B2430] antialiased;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Fraunces', serif;
+    @apply font-semibold;
+  }
+
+  code, pre, .mono {
+    font-family: 'IBM Plex Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Cards */
+  .atlas-card {
+    @apply bg-white border border-[#DCE1E6] rounded-2xl p-6 shadow;
+  }
+
+  .atlas-card-compact {
+    @apply bg-white border border-[#DCE1E6] rounded-xl p-4 shadow;
+  }
+
+  /* Buttons */
+  .atlas-btn-primary {
+    @apply bg-[#2F6F66] text-white rounded-lg px-4 py-2 font-medium text-sm transition-all duration-200;
+    @apply hover:bg-[#245856] active:scale-95;
+  }
+
+  .atlas-btn-secondary {
+    @apply bg-[#F5F6F7] text-[#1B2430] rounded-lg px-4 py-2 font-medium text-sm border border-[#DCE1E6] transition-all duration-200;
+    @apply hover:bg-[#E4EFEC];
+  }
+
+  .atlas-btn-ghost {
+    @apply text-[#1B2430] rounded-lg px-3 py-2 font-medium text-sm transition-all duration-200;
+    @apply hover:bg-[#EEF1F4];
+  }
+
+  /* Badges */
+  .atlas-badge {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-medium;
+  }
+
+  .atlas-badge-jade {
+    @apply bg-[#E4EFEC] text-[#2F6F66];
+  }
+
+  .atlas-badge-amber {
+    @apply bg-[#F7E4DB] text-[#C2542C];
+  }
+
+  .atlas-badge-secondary-amber {
+    @apply bg-amber-100 text-[#D98E3B];
+  }
+
+  .atlas-badge-low {
+    @apply bg-blue-100 text-blue-700;
+  }
+
+  .atlas-badge-medium {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .atlas-badge-high {
+    @apply bg-orange-100 text-orange-700;
+  }
+
+  .atlas-badge-critical {
+    @apply bg-[#F7E4DB] text-[#C2542C];
+  }
+
+  /* Status pill */
+  .atlas-status-pill {
+    @apply inline-flex items-center gap-2 bg-white border border-[#DCE1E6] rounded-full px-3 py-1.5 text-xs font-medium text-[#5B6573];
+  }
+
+  .atlas-status-pill.active {
+    @apply border-[#2F6F66] bg-[#E4EFEC] text-[#2F6F66];
+  }
+
+  /* Inputs */
+  .atlas-input {
+    @apply bg-white border border-[#DCE1E6] rounded-lg px-3 py-2 text-sm text-[#1B2430] placeholder-[#5B6573];
+    @apply focus:outline-none focus:border-[#2F6F66] focus:ring-1 focus:ring-[#2F6F66];
+  }
+
+  /* Column styles */
+  .atlas-column-dot {
+    @apply inline-block h-2 w-2 rounded-full;
+  }
+
+  .atlas-column-dot-default {
+    @apply bg-[#5B6573];
+  }
+
+  .atlas-column-dot-jade {
+    @apply bg-[#2F6F66];
+  }
+
+  .atlas-column-dot-amber {
+    @apply bg-[#D98E3B];
+  }
+
+  .atlas-column-dot-success {
+    @apply bg-green-500;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-[#DCE1E6] rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-[#5B6573];
+  }
+
+  /* Pulsing animation for blocked tasks */
+  @keyframes pulse-amber {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(194, 84, 44, 0.3);
+    }
+    50% {
+      box-shadow: 0 0 0 6px rgba(194, 84, 44, 0);
+    }
+  }
+
+  .pulse-amber {
+    animation: pulse-amber 2s infinite;
+  }
+
+  /* Hover lift effect for cards */
+  .card-hover-lift {
+    @apply transition-all duration-200 hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Typing indicator animation */
+  @keyframes bounce-typing {
+    0%, 80%, 100% {
+      opacity: 0.5;
+      transform: translateY(0);
+    }
+    40% {
+      opacity: 1;
+      transform: translateY(-8px);
+    }
+  }
+
+  .typing-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #5B6573;
+    margin: 0 2px;
+    animation: bounce-typing 1.4s infinite;
+  }
+
+  .typing-dot:nth-child(1) {
+    animation-delay: 0s;
+  }
+
+  .typing-dot:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+
+  .typing-dot:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+}
